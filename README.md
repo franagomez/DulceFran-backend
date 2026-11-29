@@ -39,18 +39,22 @@ También puedes crear una cuenta de Cliente nueva con `POST /auth/registro`.
 
 ## Endpoints
 
+Todas las rutas están versionadas bajo el prefijo **`/api/v1`** (buena
+práctica de API REST pedida en el parcial — permite agregar una v2 en el
+futuro sin romper lo que ya use la v1).
+
 | Método | Ruta | Quién puede | Qué hace |
 |---|---|---|---|
-| POST | `/auth/login` | Cualquiera | Devuelve un JWT + los datos de la usuaria |
-| POST | `/auth/registro` | Cualquiera | Crea una cuenta nueva (rol Cliente) |
-| GET | `/productos/` | Cualquiera | Lista el catálogo |
-| GET | `/productos/{codigo}` | Cualquiera | Un producto |
-| POST | `/productos/` | Administrador, Vendedor | Crear producto |
-| PUT | `/productos/{codigo}` | Administrador, Vendedor | Editar producto |
-| DELETE | `/productos/{codigo}` | Administrador, Vendedor | Eliminar producto |
-| GET/POST/PUT/DELETE | `/usuarios/...` | Solo Administrador | CRUD de usuarias |
-| POST | `/mensajes/` | Cualquiera | Enviar mensaje desde el formulario de Contacto |
-| GET | `/mensajes/` | Administrador, Vendedor | Leer los mensajes recibidos |
+| POST | `/api/v1/auth/login` | Cualquiera | Devuelve un JWT + los datos de la usuaria |
+| POST | `/api/v1/auth/registro` | Cualquiera | Crea una cuenta nueva (rol Cliente) |
+| GET | `/api/v1/productos/` | Cualquiera | Lista el catálogo |
+| GET | `/api/v1/productos/{codigo}` | Cualquiera | Un producto |
+| POST | `/api/v1/productos/` | Administrador, Vendedor | Crear producto |
+| PUT | `/api/v1/productos/{codigo}` | Administrador, Vendedor | Editar producto |
+| DELETE | `/api/v1/productos/{codigo}` | Administrador, Vendedor | Eliminar producto |
+| GET/POST/PUT/DELETE | `/api/v1/usuarios/...` | Solo Administrador | CRUD de usuarias |
+| POST | `/api/v1/mensajes/` | Cualquiera | Enviar mensaje desde el formulario de Contacto |
+| GET | `/api/v1/mensajes/` | Administrador, Vendedor | Leer los mensajes recibidos |
 
 ## Cómo se protege cada ruta (JWT)
 
@@ -80,6 +84,31 @@ routes/
   usuarios.py      -> CRUD usuarias (solo admin)
   mensajes.py      -> mensajes de contacto
 ```
+
+## Colección de Postman
+
+`DulceFran-API.postman_collection.json` — entregable obligatorio del
+parcial (aparte de Swagger). Para usarla:
+
+1. Importarla en Postman (Import → seleccionar el archivo).
+2. Correr primero la petición **Login**: su script de test guarda el JWT
+   solo, en la variable de colección `bearerToken` — las peticiones
+   protegidas ya la usan automáticamente, no hay que copiar el token a mano.
+3. El resto de las peticiones (CRUD de productos, usuarias, mensajes) ya
+   están listas para ejecutar, con ejemplos de body realistas.
+
+Probada de punta a punta con Newman (15/15 peticiones funcionando) contra
+el servidor local. Nota: las peticiones "Eliminar Producto" y "Eliminar
+Usuario" por defecto apuntan a datos de la semilla (`SC001` y
+`repostera@gmail.com`) — si se corre toda la colección seguida se borran
+esas filas; para recuperarlas, borrar `dulcefran.db` y correr `python
+seed.py` de nuevo.
+
+## Estado
+
+✅ Backend completo y probado: CRUD de productos, usuarias y mensajes,
+login con JWT, roles, Swagger, rutas versionadas (`/api/v1`), colección de
+Postman. Pendiente: conectar con el frontend React.
 
 ## Siguiente paso: conectar con el frontend React
 

@@ -29,12 +29,20 @@ app.add_middleware(
 )
 
 # --- Rutas ---
-app.include_router(auth.router)
-app.include_router(productos.router)
-app.include_router(usuarios.router)
-app.include_router(mensajes.router)
+# Todas las rutas quedan bajo /api/v1 (versionado de la API, buena práctica
+# de API REST pedida en el Anexo 1 del parcial). Si en el futuro se necesita
+# una v2 con cambios incompatibles, se puede agregar sin romper la v1.
+PREFIJO_API = "/api/v1"
+app.include_router(auth.router, prefix=PREFIJO_API)
+app.include_router(productos.router, prefix=PREFIJO_API)
+app.include_router(usuarios.router, prefix=PREFIJO_API)
+app.include_router(mensajes.router, prefix=PREFIJO_API)
 
 
 @app.get("/")
 def raiz():
-    return {"mensaje": "API DulceFran funcionando. Visita /docs para ver la documentación."}
+    return {
+        "mensaje": "API DulceFran funcionando. Visita /docs para ver la documentación.",
+        "version_api": "v1",
+        "base": PREFIJO_API,
+    }
