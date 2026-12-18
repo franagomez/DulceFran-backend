@@ -49,9 +49,9 @@ futuro sin romper lo que ya use la v1).
 | POST | `/api/v1/auth/registro` | Cualquiera | Crea una cuenta nueva (rol Cliente) |
 | GET | `/api/v1/productos/` | Cualquiera | Lista el catálogo |
 | GET | `/api/v1/productos/{codigo}` | Cualquiera | Un producto |
-| POST | `/api/v1/productos/` | Administrador, Vendedor | Crear producto |
-| PUT | `/api/v1/productos/{codigo}` | Administrador, Vendedor | Editar producto |
-| DELETE | `/api/v1/productos/{codigo}` | Administrador, Vendedor | Eliminar producto |
+| POST | `/api/v1/productos/` | Administrador | Crear producto |
+| PUT | `/api/v1/productos/{codigo}` | Administrador | Editar producto |
+| DELETE | `/api/v1/productos/{codigo}` | Administrador | Eliminar producto |
 | GET/POST/PUT/DELETE | `/api/v1/usuarios/...` | Solo Administrador | CRUD de usuarias |
 | POST | `/api/v1/mensajes/` | Cualquiera | Enviar mensaje desde el formulario de Contacto |
 | GET | `/api/v1/mensajes/` | Administrador, Vendedor | Leer los mensajes recibidos |
@@ -108,8 +108,11 @@ seed.py` de nuevo.
 
 ✅ Backend completo y probado: CRUD de productos, usuarias y mensajes,
 login con JWT, roles, Swagger, rutas versionadas (`/api/v1`), colección de
-Postman. ✅ Frontend React (repo `DulceFran`) ya conectado a esta API real:
-reemplazó todas las funciones de `src/data/*.js` que antes leían/escribían
-`localStorage` por llamadas `fetch` a estos endpoints, y la sesión (token +
-datos de la usuaria) persiste en `localStorage` incluso al recargar la
-página.
+Postman. Pendiente: conectar con el frontend React.
+
+## Siguiente paso: conectar con el frontend React
+
+Falta reemplazar en DulceFran (React) las funciones de `src/data/*.js` que
+leen/escriben `localStorage` por llamadas `fetch`/`axios` a esta API, y
+guardar el `token` del login en `localStorage` o `sessionStorage` para
+mandarlo en cada petición protegida. Eso se ve en la siguiente sesión.
