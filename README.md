@@ -108,11 +108,8 @@ seed.py` de nuevo.
 
 ✅ Backend completo y probado: CRUD de productos, usuarias y mensajes,
 login con JWT, roles, Swagger, rutas versionadas (`/api/v1`), colección de
-Postman. Pendiente: conectar con el frontend React.
-
-## Siguiente paso: conectar con el frontend React
-
-Falta reemplazar en DulceFran (React) las funciones de `src/data/*.js` que
-leen/escriben `localStorage` por llamadas `fetch`/`axios` a esta API, y
-guardar el `token` del login en `localStorage` o `sessionStorage` para
-mandarlo en cada petición protegida. Eso se ve en la siguiente sesión.
+Postman. ✅ Frontend React (repo `DulceFran`) ya conectado a esta API real:
+reemplazó todas las funciones de `src/data/*.js` que antes leían/escribían
+`localStorage` por llamadas `fetch` a estos endpoints, y la sesión (token +
+datos de la usuaria) persiste en `localStorage` incluso al recargar la
+página.

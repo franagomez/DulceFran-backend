@@ -1,7 +1,9 @@
 """CRUD de productos. Lectura (GET) es pública -- el catálogo lo tiene que
 poder ver cualquier visitante sin iniciar sesión. Crear/editar/eliminar
-requiere estar logeada como Administrador o Vendedor (mismos roles que ya
-pueden entrar al panel /admin en el frontend)."""
+requiere estar logeada como Administrador: según los roles propuestos por
+el curso, Vendedor solo puede VER el listado y detalle de productos (y de
+órdenes), nada más -- por eso el frontend ya le muestra el panel de
+Productos en modo solo lectura, y el backend debe exigir lo mismo."""
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -30,7 +32,7 @@ def obtener_producto(codigo: str, db: Session = Depends(obtener_db)):
 def crear_producto(
     datos: schemas.ProductoCrear,
     db: Session = Depends(obtener_db),
-    usuario=Depends(requiere_rol("Administrador", "Vendedor")),
+    usuario=Depends(requiere_rol("Administrador")),
 ):
     if db.query(models.Producto).filter(models.Producto.codigo == datos.codigo).first():
         raise HTTPException(status_code=400, detail="Ya existe un producto con ese código")
@@ -46,7 +48,7 @@ def actualizar_producto(
     codigo: str,
     datos: schemas.ProductoActualizar,
     db: Session = Depends(obtener_db),
-    usuario=Depends(requiere_rol("Administrador", "Vendedor")),
+    usuario=Depends(requiere_rol("Administrador")),
 ):
     producto = db.query(models.Producto).filter(models.Producto.codigo == codigo).first()
     if not producto:
@@ -64,7 +66,7 @@ def actualizar_producto(
 def eliminar_producto(
     codigo: str,
     db: Session = Depends(obtener_db),
-    usuario=Depends(requiere_rol("Administrador", "Vendedor")),
+    usuario=Depends(requiere_rol("Administrador")),
 ):
     producto = db.query(models.Producto).filter(models.Producto.codigo == codigo).first()
     if not producto:
